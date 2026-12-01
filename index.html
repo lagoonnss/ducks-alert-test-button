@@ -1301,7 +1301,7 @@
 
       <div class="help-section">
         <div class="help-section-title">TV Watch (experimental)</div>
-        <div class="help-section-text">Uses the iPad camera to watch the score bar on your TV. When a score number changes on the picture itself, that is the goal — no data-feed lag and no delay to tune. Tap <strong>⚙ Set up boxes</strong>, aim the iPad at the score bar and place the three boxes: yellow on the Ducks score, orange on the opponent score, blue on the Ducks logo. Tap a box button to select it and zoom in, then drag the box or use the arrow, width and height buttons for 1-pixel adjustments (pinch or scroll to zoom, drag the background to move the picture). The small pictures show what the detector sees in each box. Each box turns green with a ✓ when its picture should read well, amber with a ⚠ when it is usable but not ideal, and red with a ✕ when it needs fixing (digit cut off, other text inside, too small or faint, background too busy, or the picture shaking); the line under the buttons says what to change. It checks picture quality only — it cannot tell whether the digit is the right one. Goal graphic: when the broadcast covers the score bar with its big goal graphic, the app can spot it and treat it as an early Ducks goal (several seconds before the new score appears). Teach it first: set the boxes, tap “🎬 Goal graphic”, play a Ducks goal from a full replay of the same broadcast and tap the green button while the graphic is on screen; it only works with the boxes and camera exactly as they were when you taught it, and it covers Ducks goals only. The detector ignores tiny changes (like the shots-on-goal counter), acts quickly on a clearly different digit, and waits about 3 extra seconds before trusting a change that only looks slightly different (such as 5 to 6); ignored changes are noted in the log as CAM_SMALL. While the camera runs, the <strong>🎥 Goal capture</strong> button next to ↓ Log on the main screen (dimmed until the camera is running): tap it while the goal graphic is covering the score bar and it teaches the graphic (same as the green button in set-up) and saves the last minute of camera footage to the log; if you tap it while the bar is showing, it arms for 15 seconds and learns the next goal graphic that covers the bar (tap again to cancel), and either way it saves footage. When the camera starts the app tries to lock its autofocus (only possible where the browser and camera allow it; the result is logged as CAM_FOCUS and in the activity log, and the 1-minute CAM_DBG entries carry a sharpness number so focus hunting shows up in the log). The app keeps the graphic pictures from only your 2 most recent goals (more pictures made it match the wrong things). A graphic match is ignored while the score bar is plainly still on screen, or while the picture is black or fading in; after a match, graphic matching pauses for 60 seconds (the score-digit detector and the data feed keep working). Around every goal and every trigger the app also saves a small picture of the whole camera view about twice a second (last 30 s, as CAM_SNAP entries in the log, up to about 20 events and 6 MB per game) so the whole banner, replays and commercials can be looked at afterwards; if saving them ever slows the camera it switches itself off and notes CAM_SNAP_OFF. These pictures are of whatever the camera sees, so keep the room out of the shot. In the camera set-up screen the box-adjust buttons sit well above the bottom edge (a blank strip is left under them) so a tap there can't trigger the iPad's home swipe or Siri. You can also teach the graphic from a saved game log: in set-up open 🎬 Goal graphic and tap 📂 Learn from a saved log file. It finds the camera footage the log saved around each feed-confirmed Ducks goal and learns the banner from it (it offers to move your boxes to the log's positions if they differ). Small score-digit changes under about 0.15 are now treated as noise and never count as a goal. While the camera runs the app also keeps checking the boxes: if a digit box starts holding another number (such as the shots-on-goal counter) it warns you and logs CAM_QUALITY (a warning only — it does not block LIVE). The game log also saves a short film of the three boxes each time the data feed reports a goal and each time the camera itself sees one (CAM_FILM) — send the log along so the detector can be tuned on real footage. Then tap <strong>▶ Start camera</strong>. The score shown in the app always comes from the data feed — the camera only triggers the alert. <strong>SHADOW</strong> mode only records what the camera sees and compares it with the data feed (use it for the first game); <strong>LIVE</strong> mode fires the alert from the camera and the feed's later report is matched to it so nothing fires twice — but LIVE stays <em>not armed</em> (it only logs) until the camera has matched at least one real goal that the data feed confirmed, and it locks again for 10 minutes after any false alarm. If the camera picture freezes the app restarts it and warns you. The log records the camera in use and a tiny picture of what changed at each camera goal. If the score bar disappears (replays, commercials) the camera waits for it to come back. The <strong>Camera</strong> list lets you pick another camera, such as a USB webcam plugged into the iPad (iPadOS 17 or later, USB-C iPad). Keep the iPad steady and the screen on; use <strong>↺ Re-learn</strong> if it gets bumped.</div>
+        <div class="help-section-text">Uses the iPad camera to watch the score bar on your TV. When a score number changes on the picture itself, that is the goal — no data-feed lag and no delay to tune. Tap <strong>⚙ Set up boxes</strong>, aim the iPad at the score bar and place the three boxes: yellow on the Ducks score, orange on the opponent score, blue on the Ducks logo. Tap a box button to select it and zoom in, then drag the box or use the arrow, width and height buttons for 1-pixel adjustments (pinch or scroll to zoom, drag the background to move the picture). The small pictures show what the detector sees in each box. Each box turns green with a ✓ when its picture should read well, amber with a ⚠ when it is usable but not ideal, and red with a ✕ when it needs fixing (digit cut off, other text inside, too small or faint, background too busy, or the picture shaking); the line under the buttons says what to change. It checks picture quality only — it cannot tell whether the digit is the right one. Goal graphic: when the broadcast covers the score bar with its big goal graphic, the app can spot it and treat it as an early Ducks goal (several seconds before the new score appears). Teach it first: set the boxes, tap “🎬 Goal graphic”, play a Ducks goal from a full replay of the same broadcast and tap the green button while the graphic is on screen; it only works with the boxes and camera exactly as they were when you taught it, and it covers Ducks goals only. The detector ignores tiny changes (like the shots-on-goal counter), acts quickly on a clearly different digit, and waits about 3 extra seconds before trusting a change that only looks slightly different (such as 5 to 6); ignored changes are noted in the log as CAM_SMALL. While the camera runs, the <strong>🎥 Goal capture</strong> button next to ↓ Log on the main screen (dimmed until the camera is running): tap it while the goal graphic is covering the score bar and it teaches the graphic (same as the green button in set-up) and saves the last minute of camera footage to the log; if you tap it while the bar is showing, it arms for 15 seconds and learns the next goal graphic that covers the bar (tap again to cancel), and either way it saves footage. When the camera starts the app tries to lock its autofocus (only possible where the browser and camera allow it; the result is logged as CAM_FOCUS and in the activity log, and the 1-minute CAM_DBG entries carry a sharpness number so focus hunting shows up in the log). The app keeps the graphic pictures from only your 2 most recent goals (more pictures made it match the wrong things). A graphic match is ignored while the score bar is plainly still on screen, or while the picture is black or fading in; after a match, graphic matching pauses for 60 seconds (the score-digit detector and the data feed keep working). Around every goal and every trigger the app also saves a small picture of the whole camera view once a second (as CAM_SNAP entries in the log: everything since the last save, up to the last 60 s, so there are no gaps; up to about 40 events and 9 MB per game, at most 10 of them for camera triggers ESPN never confirmed) so the whole banner, replays and commercials can be looked at afterwards; if saving them ever slows the camera it switches itself off and notes CAM_SNAP_OFF. These pictures are of whatever the camera sees, so keep the room out of the shot. The 🎥 Goal capture button now learns only the first few seconds of the banner and ignores any picture that looks like the previous 10-30 seconds of normal play, replays or close-ups; if you tap before the banner is on screen it waits up to 15 s for it, and if the picture looks too much like normal play it says so and learns nothing. Tap it right when the banner appears (the horn can come before the TV shows the goal, so waiting for it is fine). In the camera set-up screen the box-adjust buttons sit well above the bottom edge (a blank strip is left under them) so a tap there can't trigger the iPad's home swipe or Siri. You can also teach the graphic from a saved game log: in set-up open 🎬 Goal graphic and tap 📂 Learn from a saved log file. It finds the camera footage the log saved around each feed-confirmed Ducks goal and learns the banner from it (it offers to move your boxes to the log's positions if they differ). Small score-digit changes under about 0.15 are now treated as noise and never count as a goal. While the camera runs the app also keeps checking the boxes: if a digit box starts holding another number (such as the shots-on-goal counter) it warns you and logs CAM_QUALITY (a warning only — it does not block LIVE). The game log also saves a short film of the three boxes each time the data feed reports a goal and each time the camera itself sees one (CAM_FILM) — send the log along so the detector can be tuned on real footage. Then tap <strong>▶ Start camera</strong>. The score shown in the app always comes from the data feed — the camera only triggers the alert. <strong>SHADOW</strong> mode only records what the camera sees and compares it with the data feed (use it for the first game); <strong>LIVE</strong> mode fires the alert from the camera and the feed's later report is matched to it so nothing fires twice — but LIVE stays <em>not armed</em> (it only logs) until the camera has matched at least one real goal that the data feed confirmed, and it locks again for 10 minutes after any false alarm. If the camera picture freezes the app restarts it and warns you. The log records the camera in use and a tiny picture of what changed at each camera goal. If the score bar disappears (replays, commercials) the camera waits for it to come back. The <strong>Camera</strong> list lets you pick another camera, such as a USB webcam plugged into the iPad (iPadOS 17 or later, USB-C iPad). Keep the iPad steady and the screen on; use <strong>↺ Re-learn</strong> if it gets bumped.</div>
       </div>
 
       <div class="help-section">
@@ -1730,7 +1730,7 @@ function setApiClock(secs) {
 }
 function periodStartSecs() { return currentApiPeriod > 3 ? 4 * 60 + 59 : 19 * 60 + 59; } // OT = 5:00 (regular season)
 
-const BUILD_ID = 'dev-2026-11-24a';
+const BUILD_ID = 'dev-2026-11-25a';
 // Goal alerts are driven by ESPN's SCORE, which trails the game clock by ~10-20 s, and the stream delay is tuned
 // against that lag. The 0:00 end-of-game trigger is driven by the CLOCK (no such lag), so it needs this extra time.
 const END_GAME_EXTRA_MS = 18000;
@@ -3618,6 +3618,25 @@ function tvAnimPick(buf, now, spanMs, maxN) {
   }
   return out;
 }
+// Learning set for the goal-capture button. Nov 26 showed the old way (newest frames where the bar is "hidden") learned ordinary play, replays and
+// close-ups. Now: look at the last 8 s, drop every frame that resembles ANYTHING in the older 10-30 s of normal footage (similarity >= 0.6), and
+// keep the OLDEST survivors (the banner comes first, replays after) from a 3 s span.
+function tvAnimLearnSet(buf, now) {
+  const recent = [], older = [];
+  for (const b of buf) { const age = now - b.t; if (age <= 8000) recent.push(b); else if (age >= 10000) older.push(b); }
+  if (older.length < 10) return { picks: [], why: 'warm' };
+  const ov = older.filter((_, i) => i % 2 === 0).map(b => tvAnimVec(b.g));
+  const picks = []; let lastT = -1e9, firstT = null, seen = 0;
+  for (const b of recent) {
+    if (firstT !== null && b.t - firstT > 3000) break;
+    if (b.t - lastT < 250) continue;
+    if (Math.max(tvContrast(b.g.ana), tvContrast(b.g.opp), tvContrast(b.g.anc)) < 25) continue;
+    seen++; const v = tvAnimVec(b.g); let mx = -1; for (const q of ov) { const sc = tvDot(v, q) / 3; if (sc > mx) mx = sc; }
+    if (mx >= 0.6) continue;
+    if (firstT === null) firstT = b.t; picks.push(b.g); lastT = b.t; if (picks.length >= 12) break;
+  }
+  return { picks, why: picks.length ? '' : (seen ? 'generic' : 'none') };
+}
 // ==TVANIM END==
 
 // ===================== TV WATCH (experimental) =====================
@@ -3662,13 +3681,13 @@ function tvwAnimValid() {                                // the learned pictures
 function tvwAnimTick(f, now) {
   const A = tvw.anim, c = tvw.core, d = (c && c.dbg) || {};
   A.buf.push({ t: now, g: f, nonbar: !!(c && c.base && (c.vis === false || (d.ncc !== undefined && d.ncc < 0.35))) });
-  while (A.buf.length && now - A.buf[0].t > 6000) A.buf.shift();
+  while (A.buf.length && now - A.buf[0].t > 30000) A.buf.shift();
   if (A.armUntil) {                                      // capture button was tapped early: learn from the next graphic that covers the bar
     if (now > A.armUntil) { A.armUntil = 0; gameLogEntry('CAM_CAPTURE_EXPIRED', {}); addLog('🎥 Capture timed out — no goal graphic appeared'); tvwUi(); }
     else {
-      let i = A.buf.length - 1; while (i >= 0 && A.buf[i].nonbar) i--;
-      const span = A.buf.length ? A.buf[A.buf.length - 1].t - A.buf[i + 1 < A.buf.length ? i + 1 : A.buf.length - 1].t : 0;
-      if (i < A.buf.length - 1 && span >= 2000) {
+      let ready = false;                                 // a goal graphic is on screen once enough distinct frames (not like the last 10-30 s of play) have been seen
+      if (!A.armChk || now - A.armChk >= 500) { A.armChk = now; ready = tvAnimLearnSet(A.buf, now).picks.length >= 5; }
+      if (ready) {
         A.armUntil = 0; const before = A.marks, ok = tvwAnimMark();
         gameLogEntry('CAM_CAPTURE', { learned: ok, armed: true, templates: A.m.tpls.length });
         addLog(ok ? '🎥 Captured: goal graphic learned (' + A.m.tpls.length + ' pictures)' : '🎥 The bar was hidden but nothing usable was learned');
@@ -3688,7 +3707,7 @@ function tvwDark(f) {                                     // camera picture blac
 }
 function tvwAnimTrigger(score, now) {
   tvw.animAt = now;
-  gameLogEntry('CAM_ANIM', { score: +score.toFixed(2), mode: tvw.mode });
+  { const c = tvw.core, d = (c && c.dbg) || {}; gameLogEntry('CAM_ANIM', { score: +score.toFixed(2), mode: tvw.mode, ncc: d.ncc !== undefined ? +d.ncc.toFixed(2) : null, vis: c ? c.vis : null, sharp: tvw.lastF ? Math.round(tvwSharp(tvw.lastF.anc) * 10) / 10 : null }); }
   addLog('📷 Goal graphic spotted on the TV (match ' + score.toFixed(2) + ')');
   tvwGoal('ANA', { via: 'anim', diff: score });
 }
@@ -3696,8 +3715,11 @@ function tvwAnimMark() {                                 // the person taps whil
   const A = tvw.anim; A.msg = '';
   if (!tvw.running || !tvw.core || !tvw.core.base) { A.msg = 'Start the camera and let it learn the score bar first.'; tvwAnimInfo(); return false; }
   if (A.boxes && !tvwAnimValid()) { A.m.clear(); A.grays = []; A.groups = []; A.marks = 0; A.boxes = null; }   // boxes moved since last time: start over
-  const picks = tvAnimPick(A.buf, Date.now(), 3000, 12);
-  if (picks.length < 3) { A.msg = 'Did not see the score bar disappear. Tap while the goal graphic is covering it.'; tvwAnimInfo(); return false; }
+  const L = tvAnimLearnSet(A.buf, Date.now()), picks = L.picks;
+  if (picks.length < 3) {
+    A.msg = L.why === 'warm' ? 'The camera has not been watching long enough yet (needs about 30 seconds of normal play first).' : L.why === 'generic' ? 'The picture looked too much like normal play, so nothing was learned. Tap right when the goal graphic appears.' : 'Did not see a distinct goal graphic. Tap while it is on screen.';
+    gameLogEntry('CAM_LEARN_FAIL', { why: L.why, got: picks.length }); tvwAnimInfo(); return false;
+  }
   tvwAnimAddGroup(picks);
   A.marks++; A.boxes = JSON.parse(JSON.stringify(tvw.boxes)); tvwAnimSave();
   gameLogEntry('CAM_LEARN', { frames: picks.length, total: A.m.tpls.length, marks: A.marks });
@@ -3924,8 +3946,8 @@ function tvwFilmDump(team, why, force) {
 }
 // ---- whole-picture snapshots: a small JPEG of the full camera view about twice a second (last 40 s kept), written to the log
 // around every trigger so the whole goal banner / replay / commercial can be seen later, not just the three boxes.
-const TVW_SNAP_STEP_MS = 500, TVW_SNAP_KEEP_MS = 40000, TVW_SNAP_W = 320, TVW_SNAP_MAX_BYTES = 6000000, TVW_SNAP_MAX_EVENTS = 24;
-tvw.snaps = []; tvw.snapLast = 0; tvw.snapBytes = 0; tvw.snapEvents = 0; tvw.snapSlow = 0; tvw.snapOff = false; tvw.snapCv = null;
+const TVW_SNAP_STEP_MS = 1000, TVW_SNAP_KEEP_MS = 60000, TVW_SNAP_W = 288, TVW_SNAP_MAX_BYTES = 9000000, TVW_SNAP_MAX_EVENTS = 40, TVW_SNAP_MAX_CAM = 10;
+tvw.snaps = []; tvw.snapLast = 0; tvw.snapBytes = 0; tvw.snapEvents = 0; tvw.snapCam = 0; tvw.snapSlow = 0; tvw.snapOff = false; tvw.snapCv = null;
 function tvwSnapPush(v, now) {
   if (tvw.snapOff || now - tvw.snapLast < TVW_SNAP_STEP_MS) return; tvw.snapLast = now;
   try {
@@ -3941,7 +3963,9 @@ function tvwSnapPush(v, now) {
 }
 function tvwSnapDump(team, why) {                        // write the snapshots not yet saved (last 30 s at most) to the log
   if (tvw.snapOff || !tvw.snaps.length || tvw.snapEvents >= TVW_SNAP_MAX_EVENTS || tvw.snapBytes > TVW_SNAP_MAX_BYTES) return;
-  const cut = Date.now() - 30000, fr = tvw.snaps.filter(x => !x.d && x.t >= cut); if (!fr.length) return;
+  if (why === 'cam' && tvw.snapCam >= TVW_SNAP_MAX_CAM) return;          // keep budget for real goals
+  const fr = tvw.snaps.filter(x => !x.d); if (!fr.length) return;           // everything not yet saved (up to the last 60 s): no gaps between saves
+  if (why === 'cam') tvw.snapCam++;
   fr.forEach(x => { x.d = 1; tvw.snapBytes += x.j.length; }); tvw.snapEvents++;
   gameLogEntry('CAM_SNAP', { team, why: why || 'espn', n: fr.length, w: fr[0].w, h: fr[0].h, note: 'whole camera picture, JPEG base64; frame = [ms, jpeg]', frames: fr.map(x => [x.t, x.j]), boxes: tvw.boxes });
 }
